@@ -59,6 +59,24 @@
       "image": "/images/uploads/blue-insists-orange-challenges.jpg",
       "title": "blue insists, orange challenges",
       "year": 2026
+    },
+    {
+      "featured": true,
+      "image": "/images/uploads/yellow-intruded-into-pink-photo-.jpg",
+      "title": "Yellow intruded into pink",
+      "year": 2026
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/ochre-formed.jpg",
+      "title": "Ochre formed",
+      "year": 2026
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/pale-green-meets-dense-yellow.jpg",
+      "title": "Pale green meets dense yellow",
+      "year": 2026
     }
   ]
 }
