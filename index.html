@@ -1,29 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aronetiv</title>
-  <meta name="description" content="Aronetiv — visual artist. Color Script." />
-  <link rel="icon" type="image/png" href="/images/icons/favicon.png" />
-  <link rel="stylesheet" href="/css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Color Script, an ongoing painting practice by Ukrainian artist Oleksii Popovtsev, working as Aronetiv.">
+<meta name="theme-color" content="#f2f2f2">
+<title>Aronetiv — Color Script</title>
+<link rel="stylesheet" href="css/style.css?v=gallery-1">
+<script src="js/app.js?v=gallery-1" defer></script>
 </head>
-<body data-page="home">
-  <div class="stage">
-    <header class="site-header">
-      <a href="/" class="logo" data-site-title>Aronetiv</a>
-      <nav class="nav">
-        <a href="/color-script.html">Color Script</a>
-        <a href="/works.html">Works</a>
-        <a href="/about.html">About</a>
-      </nav>
-    </header>
-
-    <main class="home" id="home">
-      <p class="loading">Loading…</p>
-    </main>
+<body id="top" data-page="home">
+<header class="site-header"><a class="wordmark" href="index.html" data-site-title>Aronetiv</a><p class="artist-name">Oleksii Popovtsev</p><nav aria-label="Main"><a href="works.html">Works</a><a href="color-script.html">Color Script</a><a href="about.html">About</a></nav></header>
+<main>
+  <section class="works" id="works" aria-labelledby="works-title">
+    <div class="section-head">
+      <h1 id="works-title">Color Script</h1>
+    </div>
+    <p id="gallery-status" role="status">Loading works…</p>
+    <div class="gallery" id="gallery"></div>
+    <noscript><p><a href="https://www.saatchiart.com/aronetiv">Browse work on Saatchi Art</a>.</p></noscript>
+  </section>
+  <section id="practice" class="practice" aria-labelledby="practice-title">
+    <p class="eyebrow">The practice</p>
+    <div>
+      <h2 id="practice-title">I shape the space between colors as carefully as the colors themselves.</h2>
+      <div class="practice-copy">
+        <p>I’m Oleksii Popovtsev, a Ukrainian visual artist working as Aronetiv. In Color Script, I work with a limited palette. The composition emerges as fields of color meet, overlap or hold their distance.</p>
+        <p>Type design taught me to look at a form and the space around it together. In these paintings, an edge belongs to both. Sometimes the shapes begin to suggest a figure or a landscape and stay just at the edge of recognition.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="contact">
+    <div><h2>Get in touch</h2></div>
+    <div><p>For artwork inquiries, exhibitions and collaborations.</p><a class="email" href="mailto:hello@aronetiv.com">hello@aronetiv.com</a></div>
   </div>
-
-  <script src="/js/app.js"></script>
+  <div class="footer-bar"><span>© 2026 Aronetiv</span><div><a href="https://www.instagram.com/aronetiv/">Instagram</a><a href="https://www.saatchiart.com/aronetiv">Saatchi Art</a></div><a href="#top">Back to top</a></div>
+</footer>
+<dialog id="viewer" aria-labelledby="art-title">
+  <div class="viewer-layout">
+    <button type="button" class="close" autofocus>Close</button>
+    <img id="large-art" alt="">
+    <div class="viewer-info">
+      <div><h2 id="art-title"></h2><p id="art-details"></p><a id="inquire" href="mailto:hello@aronetiv.com">Inquire about this work</a></div>
+      <div class="viewer-actions"><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button></div>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>

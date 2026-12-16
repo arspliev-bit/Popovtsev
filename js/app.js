@@ -24,7 +24,7 @@ function paragraphs(body) {
 
 async function applySiteTitle() {
   try {
-    const site = await getJSON("/data/site.json");
+    const site = await getJSON("data/site.json");
     if (site.title) {
       document
         .querySelectorAll("[data-site-title]")
@@ -35,71 +35,13 @@ async function applySiteTitle() {
   }
 }
 
-async function renderHome() {
-  const root = document.getElementById("home");
-  const data = await getJSON("/data/works.json");
-  const works = data.works || [];
-  const hero = works.find((w) => w.featured) || works[0];
-  root.innerHTML = "";
-  if (!hero) {
-    root.innerHTML = '<p class="loading">No paintings yet.</p>';
-    return;
-  }
-  // Full-bleed painting (the color strip is already baked into the image).
-  const fig = document.createElement("figure");
-  fig.className = "painting";
-  const img = document.createElement("img");
-  img.src = hero.image;
-  img.alt = hero.alt || hero.title || "Painting";
-  fig.appendChild(img);
-  root.appendChild(fig);
-}
-
-async function renderWorks() {
-  const root = document.getElementById("works");
-  const data = await getJSON("/data/works.json");
-  const works = data.works || [];
-  root.innerHTML = "";
-  if (!works.length) {
-    root.innerHTML = '<p class="loading">No paintings yet.</p>';
-    return;
-  }
-  works.forEach((work) => {
-    const item = document.createElement("article");
-    item.className = "work";
-
-    const fig = document.createElement("figure");
-    const img = document.createElement("img");
-    img.src = work.image;
-    img.alt = work.alt || work.title || "Painting";
-    img.loading = "lazy";
-    fig.appendChild(img);
-    item.appendChild(fig);
-
-    const cap = document.createElement("div");
-    cap.className = "caption";
-    if (work.title) {
-      const t = document.createElement("span");
-      t.className = "title";
-      t.textContent = work.title;
-      cap.appendChild(t);
-    }
-    if (work.year) {
-      const y = document.createElement("span");
-      y.className = "year";
-      y.textContent = work.year;
-      cap.appendChild(y);
-    }
-    item.appendChild(cap);
-    root.appendChild(item);
-  });
-}
-
 async function renderTextPage(source) {
   const root = document.getElementById("text");
   const data = await getJSON(source);
   const isAbout = (source || "").indexOf("about") !== -1;
-  root.innerHTML = "";
+  const heading = root.querySelector("h1");
+  heading.textContent = data.title || heading.textContent;
+  root.replaceChildren(heading);
 
   const body = document.createElement("div");
   body.className = isAbout ? "text-body is-about" : "text-body";
@@ -157,7 +99,7 @@ async function renderTextPage(source) {
       }
       if (s.icon) {
         const img = document.createElement("img");
-        img.src = s.icon;
+        img.src = relativeAsset(s.icon);
         img.alt = s.platform || "";
         a.appendChild(img);
       } else {
@@ -172,23 +114,107 @@ async function renderTextPage(source) {
   const sig = document.createElement("div");
   sig.className = "signature";
   const sigImg = document.createElement("img");
-  sigImg.src = data.colorcode || "/images/works/logo-colorcode.webp";
+  sigImg.src = relativeAsset(data.colorcode || "images/works/logo-colorcode.webp");
   sigImg.alt = "Color code";
   sig.appendChild(sigImg);
   root.appendChild(sig);
 }
 
+
+function relativeAsset(path) {
+  return path.startsWith('/') && !path.startsWith('//') ? path.slice(1) : path;
+}
+
+function describeWork(work) {
+  const media = work.medium || work.material;
+  const size = typeof work.size === 'string' ? work.size.trim() : '';
+  const dimensions = size && !/cm$/i.test(size) ? size + ' cm' : size;
+  return [media, dimensions, work.year].filter(Boolean).join(' · ');
+}
+
+async function renderGallery(onHome) {
+  const gallery = document.querySelector('#gallery');
+  const status = document.querySelector('#gallery-status');
+  const { works } = await getJSON('data/works.json');
+  if (!Array.isArray(works)) throw new Error('Invalid works list');
+
+  const displayed = works.filter(work => typeof work?.image === 'string' && work.image.trim());
+  const featured = onHome ? displayed.findIndex(work => work.featured === true) : -1;
+  if (featured > 0) displayed.unshift(...displayed.splice(featured, 1));
+  if (!displayed.length) {
+    status.textContent = 'No works to display yet.';
+    return;
+  }
+
+  const viewer = document.querySelector('#viewer');
+  const image = document.querySelector('#large-art');
+  const viewerTitle = document.querySelector('#art-title');
+  const viewerDetails = document.querySelector('#art-details');
+  const inquiry = document.querySelector('#inquire');
+  let current = 0;
+
+  function showWork(index) {
+    current = (index + displayed.length) % displayed.length;
+    const work = displayed[current];
+    const title = work.title || 'Untitled';
+    image.src = relativeAsset(work.image);
+    image.alt = work.alt || title;
+    viewerTitle.textContent = title;
+    viewerDetails.textContent = describeWork(work);
+    inquiry.href = 'mailto:hello@aronetiv.com?subject=' + encodeURIComponent('Color Script — ' + title);
+  }
+
+  for (const [index, work] of displayed.entries()) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'art-button';
+    card.setAttribute('aria-haspopup', 'dialog');
+    const frame = document.createElement('span');
+    frame.className = 'art-frame';
+    const picture = new Image();
+    picture.src = relativeAsset(work.image);
+    picture.alt = work.alt || work.title || 'Painting';
+    picture.loading = index < 3 ? 'eager' : 'lazy';
+    frame.append(picture);
+    const title = document.createElement('span');
+    title.className = 'art-name';
+    title.textContent = work.title || 'Untitled';
+    const caption = document.createElement('span');
+    caption.className = 'art-meta';
+    caption.textContent = describeWork(work);
+    caption.hidden = !caption.textContent;
+    card.append(frame, title, caption);
+    card.addEventListener('click', () => {
+      showWork(index);
+      viewer.showModal();
+    });
+    gallery.append(card);
+  }
+
+  status.hidden = true;
+  viewer.querySelector('.viewer-actions').hidden = displayed.length < 2;
+  viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  document.querySelector('#previous').addEventListener('click', () => showWork(current - 1));
+  document.querySelector('#next').addEventListener('click', () => showWork(current + 1));
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') showWork(current - 1);
+    if (event.key === 'ArrowRight') showWork(current + 1);
+  });
+}
+
 async function main() {
-  await applySiteTitle();
-  const page = document.body.dataset.page;
+  applySiteTitle();
+  const { page, source } = document.body.dataset;
   try {
-    if (page === "home") await renderHome();
-    else if (page === "works") await renderWorks();
-    else if (page === "text") await renderTextPage(document.body.dataset.source);
-  } catch (err) {
-    const root = document.querySelector("main");
-    if (root) root.innerHTML = '<p class="loading">' + err.message + "</p>";
-    console.error(err);
+    if (page === 'text') await renderTextPage(source);
+    else await renderGallery(page === 'home');
+  } catch (error) {
+    const status = document.querySelector('#gallery-status, #text p');
+    status.textContent = 'This content could not be loaded. Please refresh and try again.';
+    console.error(error);
   }
 }
 
