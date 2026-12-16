@@ -159,6 +159,30 @@
       "size": "56 × 76",
       "medium": "Acrylic",
       "year": 2026
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/pink-is-forming-site-.jpg",
+      "title": "Pink is forming",
+      "size": "30 × 42",
+      "medium": "Collage",
+      "year": 2026
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/red-dominates-site-.jpg",
+      "title": "Red dominates.",
+      "size": "30 × 42",
+      "medium": "Collage",
+      "year": 2026
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/the-red-has-gone-still-the-pink-is-stirring..jpg",
+      "title": "The red has gone still; the pink is stirring.",
+      "size": "30 × 42",
+      "medium": "Collage",
+      "year": 2026
     }
   ]
 }
