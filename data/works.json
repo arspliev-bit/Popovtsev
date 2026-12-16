@@ -3,80 +3,106 @@
     {
       "featured": false,
       "image": "/images/uploads/orange-suddenly-appeared.jpg",
-      "title": "orange suddenly appeared",
-      "year": 2026
+      "title": "Orange suddenly appeared",
+      "year": 2026,
+      "size": "42 × 60",
+      "medium": "Acrylic"
     },
     {
       "featured": false,
       "image": "/images/uploads/yellow-sleeps-pink-hangs-out-ultramarine-hopes-i.jpg",
       "title": "Yellow sleeps, pink hangs out, ultramarine hopes I",
-      "year": 2026
+      "year": 2026,
+      "size": "42 × 60",
+      "medium": "Acrylic"
     },
     {
       "featured": false,
       "image": "/images/uploads/yellow-yellow-blue.jpg",
-      "title": "yellow, yellow, blue",
-      "year": 2026
+      "title": "Yellow, yellow, blue",
+      "year": 2026,
+      "size": "42 × 60",
+      "medium": "Acrylic"
     },
     {
       "featured": false,
       "image": "/images/uploads/red-irritates-pink-settles.jpg",
-      "title": "red irritates, pink settles",
-      "year": 2026
+      "title": "Red irritates, pink settles",
+      "year": 2026,
+      "size": "60 × 90",
+      "medium": "Acrylic"
     },
     {
       "featured": false,
       "image": "/images/uploads/orange-is-tense.jpg",
-      "title": "orange is tense",
-      "year": 2026
+      "title": "Orange is tense",
+      "year": 2026,
+      "size": "42 × 60",
+      "medium": "Acrylic"
     },
     {
       "featured": false,
       "image": "/images/uploads/gray-watches-yellow.jpg",
-      "title": "gray watches yellow",
-      "year": 2026
+      "title": "Gray watches yellow",
+      "year": 2026,
+      "size": "42 × 60",
+      "medium": "Collage"
     },
     {
       "featured": false,
       "image": "/images/uploads/blue-yearns-for-freedom.jpg",
-      "title": "blue yearns for freedom",
-      "year": 2026
+      "title": "Blue yearns for freedom",
+      "year": 2026,
+      "size": "60 × 90",
+      "medium": "Acrylic"
     },
     {
       "featured": false,
       "image": "/images/uploads/blue-holds-yellow.jpg",
-      "title": "blue holds yellow",
-      "year": 2026
+      "title": "Blue holds yellow",
+      "year": 2026,
+      "size": "42 × 60",
+      "medium": "Collage"
     },
     {
       "featured": false,
       "image": "/images/uploads/green-argues-magenta-is-silent.jpg",
-      "title": "green argues, magenta is silent",
-      "year": 2026
+      "title": "Green argues, magenta is silent",
+      "year": 2026,
+      "size": "30 × 42",
+      "medium": "Collage"
     },
     {
       "featured": false,
       "image": "/images/uploads/blue-insists-orange-challenges.jpg",
-      "title": "blue insists, orange challenges",
-      "year": 2026
+      "title": "Blue insists, orange challenges",
+      "year": 2026,
+      "size": "42 × 60",
+      "medium": "Acrylic"
     },
     {
       "featured": true,
       "image": "/images/uploads/yellow-intruded-into-pink-photo-.jpg",
       "title": "Yellow intruded into pink",
-      "year": 2026
+      "year": 2026,
+      "size": "61 × 86",
+      "medium": "Acrylic"
     },
     {
       "featured": false,
       "image": "/images/uploads/ochre-formed.jpg",
       "title": "Ochre formed",
-      "year": 2026
+      "year": 2026,
+      "size": "50 × 70",
+      "medium": "Acrylic"
     },
     {
       "featured": false,
       "image": "/images/uploads/pale-green-meets-dense-yellow.jpg",
       "title": "Pale green meets dense yellow",
-      "year": 2026
+      "year": 2026,
+      "size": "42 × 60",
+      "medium": "Acrylic"
     }
   ]
 }
