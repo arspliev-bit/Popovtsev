@@ -163,8 +163,8 @@ async function renderGallery(onHome) {
   const filters = document.createElement('div');
   filters.setAttribute('role', 'group');
   filters.setAttribute('aria-label', 'Filter works by material');
-  filters.style.cssText = 'display:flex; flex-wrap:wrap; gap:12px; margin-bottom:24px';
-  status.before(filters);
+  filters.style.cssText = 'display:flex; flex-wrap:wrap; gap:12px';
+  gallery.closest('.works').querySelector('.section-head').append(filters);
 
   const cards = [];
   const buttons = [];
