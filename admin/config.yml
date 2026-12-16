@@ -40,6 +40,8 @@ collections:
             fields:
               - { name: "image", label: "Фото картини", widget: "image", hint: "Портретний формат, з вшитою кольоровою смужкою збоку — у тому ж стилі, що й наявні роботи" }
               - { name: "title", label: "Назва", widget: "string", hint: "Напр.: yellow spilled over" }
+              - { name: "size", label: "Розмір (см)", widget: "string", required: false, hint: "Наприклад, 42 × 60" }
+              - { name: "medium", label: "Матеріал", widget: "select", options: ["Acrylic", "Collage"], required: false }
               - { name: "year", label: "Рік", widget: "number", value_type: "int", required: false }
               - { name: "featured", label: "Показати на головній", widget: "boolean", default: false, hint: "Перша позначена робота стає великою картиною на головній сторінці" }
               - { name: "alt", label: "Опис для доступності (alt)", widget: "string", required: false }
