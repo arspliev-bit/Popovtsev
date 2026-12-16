@@ -103,6 +103,62 @@
       "year": 2026,
       "size": "42 × 60",
       "medium": "Acrylic"
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/yellow-pink-green-light-blue-blue.-panorama-.jpg",
+      "title": "Yellow, pink, green, light blue, blue.",
+      "size": "60 × 90",
+      "medium": "Acrylic",
+      "year": 2026
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/deep-purple-lies-in-wait..jpg",
+      "title": "Deep purple lies in wait.",
+      "size": "50 × 70",
+      "medium": "Acrylic",
+      "year": 2026
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/white-shape-appeared.jpg",
+      "title": "White shape appeared.",
+      "size": "56 × 76",
+      "medium": "Acrylic",
+      "year": 2026
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/silence-card-1.jpg",
+      "title": "Silence card 1",
+      "size": "13 × 18",
+      "medium": "Collage",
+      "year": 2026
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/silence-card-3.jpg",
+      "title": "Silence card 3",
+      "size": "13 × 18",
+      "medium": "Collage",
+      "year": 2026
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/yellow-breaks-through-the-dark-blue-scan-.jpg",
+      "title": "Yellow breaks through the dark blue.",
+      "size": "56 × 76",
+      "medium": "Acrylic",
+      "year": 2026
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/yellow-and-orange-are-arguing.jpg",
+      "title": "Yellow and orange are arguing.",
+      "size": "56 × 76",
+      "medium": "Acrylic",
+      "year": 2026
     }
   ]
 }
