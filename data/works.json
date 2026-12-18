@@ -183,6 +183,22 @@
       "size": "30 × 42",
       "medium": "Collage",
       "year": 2026
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/dark-blue-captivates-site-.jpg",
+      "title": "Dark blue captivates",
+      "size": "42 × 60",
+      "medium": "Acrylic",
+      "year": 2026
+    },
+    {
+      "featured": false,
+      "image": "/images/uploads/red-argues-photo-.jpg",
+      "title": "Red argues",
+      "size": "21 × 30",
+      "medium": "Collage",
+      "year": 2026
     }
   ]
 }
